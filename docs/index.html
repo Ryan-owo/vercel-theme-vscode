@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vercel Theme — Live Preview</title>
+<meta name="description" content="Live preview of the Vercel VSCode theme suite (Dark, Light, Dimmed, OLED, Contrast)." />
+<style>
+    :root {
+        --bg: #000;
+        --panel: #0a0a0a;
+        --border: #1f1f1f;
+        --fg: #ededed;
+        --muted: #a1a1a1;
+        --accent: #0070f3;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+        font-feature-settings: 'cv11', 'ss01';
+        -webkit-font-smoothing: antialiased;
+    }
+    header {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 80px 24px 40px;
+        text-align: center;
+    }
+    header h1 {
+        font-size: 56px;
+        font-weight: 700;
+        margin: 0 0 16px;
+        letter-spacing: -0.04em;
+        background: linear-gradient(90deg, #fff 0%, #ff0080 30%, #7928ca 60%, #50e3c2 90%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    header p {
+        font-size: 20px;
+        color: var(--muted);
+        margin: 0 0 32px;
+        line-height: 1.5;
+    }
+    .badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .badge {
+        font-size: 12px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        padding: 6px 12px;
+        border-radius: 999px;
+    }
+    .switcher {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .switcher button {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        color: var(--fg);
+        padding: 10px 18px;
+        font-size: 14px;
+        font-family: inherit;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+    .switcher button:hover { border-color: #3a3a3a; }
+    .switcher button.active {
+        background: var(--fg);
+        color: var(--bg);
+        border-color: var(--fg);
+    }
+    main {
+        max-width: 960px;
+        margin: 32px auto 80px;
+        padding: 0 24px;
+    }
+    .preview {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        min-height: 480px;
+    }
+    .preview .titlebar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--muted);
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
+    .filename { margin-left: 16px; }
+    .preview pre {
+        margin: 0;
+        padding: 24px;
+        overflow-x: auto;
+        font-size: 13px;
+        line-height: 1.65;
+        font-family: 'Geist Mono', 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+    }
+    footer {
+        text-align: center;
+        padding: 40px 24px;
+        color: var(--muted);
+        font-size: 13px;
+        border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .install {
+        max-width: 960px;
+        margin: 32px auto;
+        padding: 0 24px;
+    }
+    .install code {
+        display: block;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px;
+        font-family: 'Geist Mono', monospace;
+        font-size: 13px;
+        color: var(--fg);
+        overflow-x: auto;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Vercel Theme</h1>
+    <p>A minimal, high-contrast VSCode theme suite inspired by Vercel's Geist design language.</p>
+    <div class="badges">
+        <span class="badge">5 variants</span>
+        <span class="badge">File icons</span>
+        <span class="badge">Semantic highlight</span>
+        <span class="badge">WCAG AA</span>
+    </div>
+</header>
+
+<div class="switcher" id="switcher">
+    <button data-theme="vercel-dark" class="active">Dark</button>
+    <button data-theme="vercel-dimmed">Dimmed</button>
+    <button data-theme="vercel-light">Light</button>
+    <button data-theme="vercel-oled">OLED</button>
+    <button data-theme="vercel-contrast">Contrast</button>
+</div>
+
+<main>
+    <div class="preview" id="preview">
+        <div class="titlebar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="filename">api/hello/route.ts</span>
+        </div>
+        <pre id="code"><code>// Loading…</code></pre>
+    </div>
+</main>
+
+<div class="install">
+    <code>code --install-extension your-publisher-name.vercel-theme</code>
+</div>
+
+<footer>
+    <p>
+        <a href="https://github.com/your-publisher-name/vercel-theme">GitHub</a> ·
+        <a href="https://marketplace.visualstudio.com/items?itemName=your-publisher-name.vercel-theme">VS Marketplace</a> ·
+        Built with <a href="https://shiki.style">Shiki</a>
+    </p>
+    <p>Not affiliated with Vercel Inc.</p>
+</footer>
+
+<script type="module">
+import { createHighlighter } from 'https://esm.sh/shiki@1.22.0';
+
+const SAMPLE = `import { NextRequest, NextResponse } from 'next/server'
+
+// Edge runtime - low-latency at the edge
+export const config = { runtime: 'edge' }
+
+export async function GET(req: NextRequest) {
+    const url = new URL(req.url)
+    const name = url.searchParams.get('name') ?? 'world'
+
+    return NextResponse.json({
+        greeting: \`Hello, \${name}!\`,
+        timestamp: Date.now(),
+        status: 200,
+    })
+}
+
+export interface Greeting {
+    greeting: string
+    timestamp: number
+    status: number
+}
+
+class GreetingService {
+    private static instance: GreetingService
+
+    static getInstance(): GreetingService {
+        if (!this.instance) this.instance = new GreetingService()
+        return this.instance
+    }
+
+    async fetch(name: string): Promise<Greeting> {
+        const res = await fetch(\`/api/hello?name=\${name}\`)
+        return res.json()
+    }
+}
+`;
+
+const BASE = './themes';
+const VARIANTS = ['vercel-dark', 'vercel-dimmed', 'vercel-light', 'vercel-oled', 'vercel-contrast'];
+
+async function loadTheme(id) {
+    const file = id.replace('vercel-', 'vercel-') + '-color-theme.json';
+    const res = await fetch(`${BASE}/${file}`);
+    return res.json();
+}
+
+const themes = await Promise.all(VARIANTS.map(loadTheme));
+const highlighter = await createHighlighter({
+    themes,
+    langs: ['typescript'],
+});
+
+function render(themeId) {
+    const theme = themes.find(t => t.name.toLowerCase().replace(/\s+/g, '-') === themeId);
+    const html = highlighter.codeToHtml(SAMPLE, { lang: 'typescript', theme: theme.name });
+    document.getElementById('code').outerHTML = html.replace('<pre', '<pre id="code"');
+    // Update preview surface to match theme bg
+    const bg = theme.colors['editor.background'];
+    document.getElementById('preview').style.background = bg;
+    document.querySelector('.preview pre').style.background = bg;
+}
+
+document.getElementById('switcher').addEventListener('click', e => {
+    if (e.target.tagName !== 'BUTTON') return;
+    document.querySelectorAll('#switcher button').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    render(e.target.dataset.theme);
+});
+
+render('vercel-dark');
+</script>
+
+</body>
+</html>

@@ -1,4 +1,14 @@
 .vscode/**
+.github/**
 .gitignore
+.git/**
 node_modules/**
 *.vsix
+**/.DS_Store
+scripts/**
+docs/**
+release-please-config.json
+.release-please-manifest.json
+README.zh-CN.md
+images/*.svg
+

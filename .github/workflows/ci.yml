@@ -1,0 +1,81 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+jobs:
+    validate:
+        name: Validate themes & icons
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Python
+              uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "20"
+
+            - name: JSON syntax check
+              run: |
+                  set -e
+                  for f in package.json themes/*.json fileicons/*.json .vscode/*.json; do
+                      echo "checking $f"
+                      node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"
+                  done
+
+            - name: WCAG contrast check
+              run: python3 scripts/check-contrast.py
+
+            - name: Verify all icon files referenced in icon theme exist
+              run: |
+                  python3 - <<'PY'
+                  import json, sys
+                  from pathlib import Path
+                  theme = json.loads(Path("fileicons/vercel-icon-theme.json").read_text())
+                  missing = []
+                  for icon_id, defn in theme["iconDefinitions"].items():
+                      p = Path("fileicons") / defn["iconPath"].lstrip("./")
+                      if not p.exists():
+                          missing.append(str(p))
+                  if missing:
+                      print("Missing icon files:")
+                      for m in missing:
+                          print(" -", m)
+                      sys.exit(1)
+                  print(f"All {len(theme['iconDefinitions'])} icon files present.")
+                  PY
+
+            - name: Verify icon SVGs are well-formed XML
+              run: |
+                  python3 - <<'PY'
+                  import xml.etree.ElementTree as ET
+                  from pathlib import Path
+                  errors = []
+                  for svg in Path("fileicons/icons").glob("*.svg"):
+                      try:
+                          ET.fromstring(svg.read_text())
+                      except ET.ParseError as e:
+                          errors.append(f"{svg.name}: {e}")
+                  if errors:
+                      for e in errors: print(e)
+                      raise SystemExit(1)
+                  print("All SVG icons are well-formed.")
+                  PY
+
+            - name: Install vsce
+              run: npm install -g @vscode/vsce
+
+            - name: Dry-run package
+              run: vsce package --no-git-tag-version --out _ci.vsix
+
+            - name: Show VSIX contents
+              run: vsce ls

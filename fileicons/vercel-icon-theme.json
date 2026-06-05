@@ -1,0 +1,332 @@
+{
+    "iconDefinitions": {
+        "javascript": {
+            "iconPath": "./icons/javascript.svg"
+        },
+        "jsx": {
+            "iconPath": "./icons/jsx.svg"
+        },
+        "typescript": {
+            "iconPath": "./icons/typescript.svg"
+        },
+        "tsx": {
+            "iconPath": "./icons/tsx.svg"
+        },
+        "html": {
+            "iconPath": "./icons/html.svg"
+        },
+        "css": {
+            "iconPath": "./icons/css.svg"
+        },
+        "scss": {
+            "iconPath": "./icons/scss.svg"
+        },
+        "less": {
+            "iconPath": "./icons/less.svg"
+        },
+        "vue": {
+            "iconPath": "./icons/vue.svg"
+        },
+        "svelte": {
+            "iconPath": "./icons/svelte.svg"
+        },
+        "react": {
+            "iconPath": "./icons/react.svg"
+        },
+        "python": {
+            "iconPath": "./icons/python.svg"
+        },
+        "rust": {
+            "iconPath": "./icons/rust.svg"
+        },
+        "go": {
+            "iconPath": "./icons/go.svg"
+        },
+        "ruby": {
+            "iconPath": "./icons/ruby.svg"
+        },
+        "java": {
+            "iconPath": "./icons/java.svg"
+        },
+        "kotlin": {
+            "iconPath": "./icons/kotlin.svg"
+        },
+        "php": {
+            "iconPath": "./icons/php.svg"
+        },
+        "c": {
+            "iconPath": "./icons/c.svg"
+        },
+        "cpp": {
+            "iconPath": "./icons/cpp.svg"
+        },
+        "csharp": {
+            "iconPath": "./icons/csharp.svg"
+        },
+        "swift": {
+            "iconPath": "./icons/swift.svg"
+        },
+        "json": {
+            "iconPath": "./icons/json.svg"
+        },
+        "yaml": {
+            "iconPath": "./icons/yaml.svg"
+        },
+        "toml": {
+            "iconPath": "./icons/toml.svg"
+        },
+        "xml": {
+            "iconPath": "./icons/xml.svg"
+        },
+        "markdown": {
+            "iconPath": "./icons/markdown.svg"
+        },
+        "csv": {
+            "iconPath": "./icons/csv.svg"
+        },
+        "shell": {
+            "iconPath": "./icons/shell.svg"
+        },
+        "dockerfile": {
+            "iconPath": "./icons/dockerfile.svg"
+        },
+        "env": {
+            "iconPath": "./icons/env.svg"
+        },
+        "ini": {
+            "iconPath": "./icons/ini.svg"
+        },
+        "config": {
+            "iconPath": "./icons/config.svg"
+        },
+        "git": {
+            "iconPath": "./icons/git.svg"
+        },
+        "lock": {
+            "iconPath": "./icons/lock.svg"
+        },
+        "nodejs": {
+            "iconPath": "./icons/nodejs.svg"
+        },
+        "image": {
+            "iconPath": "./icons/image.svg"
+        },
+        "video": {
+            "iconPath": "./icons/video.svg"
+        },
+        "audio": {
+            "iconPath": "./icons/audio.svg"
+        },
+        "font": {
+            "iconPath": "./icons/font.svg"
+        },
+        "archive": {
+            "iconPath": "./icons/archive.svg"
+        },
+        "binary": {
+            "iconPath": "./icons/binary.svg"
+        },
+        "default": {
+            "iconPath": "./icons/default.svg"
+        },
+        "folder": {
+            "iconPath": "./icons/folder.svg"
+        },
+        "folder-open": {
+            "iconPath": "./icons/folder-open.svg"
+        },
+        "root-folder": {
+            "iconPath": "./icons/root-folder.svg"
+        },
+        "root-folder-open": {
+            "iconPath": "./icons/root-folder-open.svg"
+        }
+    },
+    "folder": "folder",
+    "folderExpanded": "folder-open",
+    "rootFolder": "root-folder",
+    "rootFolderExpanded": "root-folder-open",
+    "file": "default",
+    "fileExtensions": {
+        "js": "javascript",
+        "mjs": "javascript",
+        "cjs": "javascript",
+        "jsx": "jsx",
+        "ts": "typescript",
+        "mts": "typescript",
+        "cts": "typescript",
+        "tsx": "tsx",
+        "html": "html",
+        "htm": "html",
+        "css": "css",
+        "scss": "scss",
+        "sass": "scss",
+        "less": "less",
+        "stylus": "less",
+        "styl": "less",
+        "vue": "vue",
+        "svelte": "svelte",
+        "py": "python",
+        "pyi": "python",
+        "ipynb": "python",
+        "rs": "rust",
+        "go": "go",
+        "mod": "go",
+        "sum": "go",
+        "rb": "ruby",
+        "gemspec": "ruby",
+        "java": "java",
+        "kt": "kotlin",
+        "kts": "kotlin",
+        "php": "php",
+        "c": "c",
+        "h": "c",
+        "cpp": "cpp",
+        "cc": "cpp",
+        "cxx": "cpp",
+        "hpp": "cpp",
+        "cs": "csharp",
+        "swift": "swift",
+        "json": "json",
+        "json5": "json",
+        "jsonc": "json",
+        "yaml": "yaml",
+        "yml": "yaml",
+        "toml": "toml",
+        "xml": "xml",
+        "svg": "xml",
+        "md": "markdown",
+        "mdx": "markdown",
+        "csv": "csv",
+        "tsv": "csv",
+        "sh": "shell",
+        "bash": "shell",
+        "zsh": "shell",
+        "fish": "shell",
+        "env": "env",
+        "ini": "ini",
+        "cfg": "ini",
+        "conf": "config",
+        "png": "image",
+        "jpg": "image",
+        "jpeg": "image",
+        "gif": "image",
+        "webp": "image",
+        "ico": "image",
+        "bmp": "image",
+        "mp4": "video",
+        "mov": "video",
+        "webm": "video",
+        "mkv": "video",
+        "mp3": "audio",
+        "wav": "audio",
+        "flac": "audio",
+        "ogg": "audio",
+        "ttf": "font",
+        "otf": "font",
+        "woff": "font",
+        "woff2": "font",
+        "zip": "archive",
+        "tar": "archive",
+        "gz": "archive",
+        "rar": "archive",
+        "7z": "archive",
+        "exe": "binary",
+        "dll": "binary",
+        "so": "binary",
+        "dylib": "binary"
+    },
+    "fileNames": {
+        "package.json": "nodejs",
+        "package-lock.json": "lock",
+        "yarn.lock": "lock",
+        "pnpm-lock.yaml": "lock",
+        "bun.lockb": "lock",
+        "tsconfig.json": "typescript",
+        "tsconfig.base.json": "typescript",
+        "tsconfig.build.json": "typescript",
+        "jsconfig.json": "javascript",
+        "next.config.js": "javascript",
+        "next.config.mjs": "javascript",
+        "next.config.ts": "typescript",
+        "vite.config.js": "javascript",
+        "vite.config.ts": "typescript",
+        "vue.config.js": "javascript",
+        "svelte.config.js": "javascript",
+        "tailwind.config.js": "javascript",
+        "tailwind.config.ts": "typescript",
+        "postcss.config.js": "javascript",
+        "babel.config.js": "javascript",
+        "rollup.config.js": "javascript",
+        "webpack.config.js": "javascript",
+        "esbuild.config.js": "javascript",
+        "jest.config.js": "javascript",
+        "vitest.config.ts": "typescript",
+        "playwright.config.ts": "typescript",
+        "eslint.config.js": "javascript",
+        ".eslintrc": "config",
+        ".eslintrc.json": "config",
+        ".eslintrc.js": "javascript",
+        ".prettierrc": "config",
+        ".prettierrc.json": "config",
+        ".editorconfig": "config",
+        ".gitignore": "git",
+        ".gitattributes": "git",
+        ".gitmodules": "git",
+        ".env": "env",
+        ".env.local": "env",
+        ".env.production": "env",
+        ".env.development": "env",
+        "Dockerfile": "dockerfile",
+        "docker-compose.yml": "dockerfile",
+        "docker-compose.yaml": "dockerfile",
+        ".dockerignore": "dockerfile",
+        "Makefile": "config",
+        "Cargo.toml": "rust",
+        "Cargo.lock": "lock",
+        "go.mod": "go",
+        "go.sum": "go",
+        "Gemfile": "ruby",
+        "Gemfile.lock": "lock",
+        "requirements.txt": "python",
+        "Pipfile": "python",
+        "pyproject.toml": "python",
+        "setup.py": "python",
+        "README.md": "markdown",
+        "CHANGELOG.md": "markdown",
+        "LICENSE": "default"
+    },
+    "languageIds": {
+        "javascript": "javascript",
+        "javascriptreact": "jsx",
+        "typescript": "typescript",
+        "typescriptreact": "tsx",
+        "html": "html",
+        "css": "css",
+        "scss": "scss",
+        "less": "less",
+        "vue": "vue",
+        "svelte": "svelte",
+        "python": "python",
+        "rust": "rust",
+        "go": "go",
+        "ruby": "ruby",
+        "java": "java",
+        "kotlin": "kotlin",
+        "php": "php",
+        "c": "c",
+        "cpp": "cpp",
+        "csharp": "csharp",
+        "swift": "swift",
+        "json": "json",
+        "jsonc": "json",
+        "yaml": "yaml",
+        "toml": "toml",
+        "xml": "xml",
+        "markdown": "markdown",
+        "shellscript": "shell",
+        "dockerfile": "dockerfile",
+        "ini": "ini"
+    },
+    "hidesExplorerArrows": false
+}
