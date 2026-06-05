@@ -1,0 +1,62 @@
+name: Release
+
+on:
+    push:
+        tags:
+            - "v*.*.*"
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+jobs:
+    publish:
+        name: Build, Publish & Attach VSIX
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "20"
+
+            - name: Install vsce
+              run: npm install -g @vscode/vsce
+
+            - name: Validate JSON theme files
+              run: |
+                  for f in package.json themes/*.json; do
+                      node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" && echo "OK: $f"
+                  done
+
+            - name: Package VSIX
+              run: vsce package --out vercel-theme.vsix
+
+            - name: Upload VSIX artifact
+              uses: actions/upload-artifact@v4
+              with:
+                  name: vercel-theme-vsix
+                  path: vercel-theme.vsix
+
+            - name: Create GitHub Release
+              if: startsWith(github.ref, 'refs/tags/')
+              uses: softprops/action-gh-release@v2
+              with:
+                  files: vercel-theme.vsix
+                  generate_release_notes: true
+
+            - name: Publish to VS Marketplace
+              if: startsWith(github.ref, 'refs/tags/') && env.VSCE_PAT != ''
+              env:
+                  VSCE_PAT: ${{ secrets.VSCE_PAT }}
+              run: vsce publish --packagePath vercel-theme.vsix
+
+            - name: Publish to Open VSX
+              if: startsWith(github.ref, 'refs/tags/') && env.OVSX_PAT != ''
+              env:
+                  OVSX_PAT: ${{ secrets.OVSX_PAT }}
+              run: |
+                  npm install -g ovsx
+                  ovsx publish vercel-theme.vsix -p "$OVSX_PAT"

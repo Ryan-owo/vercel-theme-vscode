@@ -1,0 +1,49 @@
+{
+    "name": "vercel-theme",
+    "displayName": "Vercel Theme",
+    "description": "A minimal, high-contrast VSCode color theme inspired by Vercel's design language.",
+    "version": "0.1.0",
+    "publisher": "your-publisher-name",
+    "engines": {
+        "vscode": "^1.70.0"
+    },
+    "categories": [
+        "Themes"
+    ],
+    "keywords": [
+        "vercel",
+        "minimal",
+        "dark",
+        "light",
+        "geist"
+    ],
+    "icon": "icon.png",
+    "galleryBanner": {
+        "color": "#000000",
+        "theme": "dark"
+    },
+    "contributes": {
+        "themes": [
+            {
+                "label": "Vercel Dark",
+                "uiTheme": "vs-dark",
+                "path": "./themes/vercel-dark-color-theme.json"
+            },
+            {
+                "label": "Vercel Light",
+                "uiTheme": "vs",
+                "path": "./themes/vercel-light-color-theme.json"
+            },
+            {
+                "label": "Vercel Dimmed",
+                "uiTheme": "vs-dark",
+                "path": "./themes/vercel-dimmed-color-theme.json"
+            }
+        ]
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://example.com/your-repo/vercel-theme.git"
+    },
+    "license": "MIT"
+}
