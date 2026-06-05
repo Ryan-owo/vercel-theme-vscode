@@ -4,6 +4,14 @@ All notable changes to the **Vercel Theme** extension will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0](https://github.com/Ryan-owo/vercel-theme-vscode/compare/v0.2.0...v0.3.0) (2026-06-05)
+
+
+### ✨ Features
+
+* initial release of Vercel Theme (dark/light/dimmed) ([501f5e2](https://github.com/Ryan-owo/vercel-theme-vscode/commit/501f5e204283507d1dc10b31bbe04268dd75a9a6))
+* v0.2.0 - icon theme, OLED/Contrast variants, semantic tokens, CI ([93dd209](https://github.com/Ryan-owo/vercel-theme-vscode/commit/93dd2099f4ca409797b5b737985b76690aa5304c))
+
 ## [0.2.0] - 2026-06-05
 
 ### Added
